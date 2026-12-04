@@ -1,0 +1,6 @@
+{
+  "uuid": "no-4finger-swipe@tonio",
+  "name": "No 4-finger swipe",
+  "description": "Hide 4-finger touchpad swipes from GNOME Shell so libinput-gestures can use them.",
+  "shell-version": ["50"]
+}

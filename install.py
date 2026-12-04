@@ -15,6 +15,7 @@ links = {
     '.tmux': '.tmux',
     '.tmux.conf': '.tmux.conf',
     '.zshrc': '.zshrc',
+    'gnome-shell/no-4finger-swipe@tonio': '.local/share/gnome-shell/extensions/no-4finger-swipe@tonio',
     'libinput-gestures.conf': '.config/libinput-gestures.conf',
     'nvim': '.config/nvim',
 }

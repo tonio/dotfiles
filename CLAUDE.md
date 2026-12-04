@@ -14,3 +14,7 @@
   install https://github.com/bulletmark/libinput-gestures
   (`sudo ./libinput-gestures-setup install`), `sudo gpasswd -a $USER input`
   then log out/in, then `libinput-gestures-setup autostart start`.
+  GNOME Shell reacts to any swipe with 3+ fingers, so the
+  `gnome-shell/no-4finger-swipe@tonio` extension swallows 4-finger swipes
+  and leaves 3-finger ones to GNOME (enable it in `enabled-extensions` of
+  `org.gnome.shell`, then log out/in; bump `shell-version` in its `metadata.json` on GNOME upgrades).
