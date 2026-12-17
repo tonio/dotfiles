@@ -1,0 +1,27 @@
+#!/bin/sh
+# Start a tmuxinator project; any project but "p" also gets the windows of
+# "p" linked in, starting "p" first if needed. Assumes session name = project.
+set -e
+name=$1
+[ -n "$name" ] || { echo "usage: tx PROJECT" >&2; exit 1; }
+
+if [ "$name" != p ] && ! tmux has-session -t =p 2>/dev/null; then
+  tmuxinator start p --no-attach
+fi
+
+new=true
+tmux has-session -t "=$name" 2>/dev/null && new=false
+tmuxinator start "$name" --no-attach
+
+# Only on creation, so restarting does not link the windows twice.
+if [ "$name" != p ] && $new; then
+  for w in $(tmux list-windows -t =p -F '#{window_id}'); do
+    tmux link-window -s "$w" -t "=$name:"
+  done
+fi
+
+if [ -z "$TMUX" ]; then
+  exec tmux attach-session -t "=$name"
+else
+  tmux switch-client -t "=$name"
+fi

@@ -16,7 +16,7 @@ sel=${line#*"$tab"}
 if tmux has-session -t "=$sel" 2>/dev/null; then
   tmux switch-client -t "=$sel"
 elif [ -f ~/.config/tmuxinator/"$sel".yml ]; then
-  tmuxinator start "$sel"
+  tx "$sel"
 else
   tmux new-session -d -s "$sel" && tmux switch-client -t "=$sel"
 fi
